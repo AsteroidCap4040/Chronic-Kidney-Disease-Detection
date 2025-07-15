@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CKD Detection</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h2 {
+      color: #222;
+      margin-bottom: 30px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    form {
+      background-color: #fff;
+      padding: 30px;
+      border: 1px solid #ddd;
+      width: 100%;
+      max-width: 800px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    fieldset {
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 5px;
+    }
+
+    legend {
+      font-weight: 600;
+      padding: 0 10px;
+      color: #333;
+    }
+
+    .field-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    label {
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 4px;
+      border: 1px solid #bbb;
+      background-color: #fafafa;
+      font-size: 15px;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #555;
+      background-color: #fff;
+    }
+
+    button {
+      align-self: flex-start;
+      padding: 12px 24px;
+      background-color: #111;
+      color: #fff;
+      border: none;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #333;
+    }
+
+    h3 {
+      margin-top: 30px;
+      color: #111;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<h2>CKD Detection</h2>
+
+<form method="post">
+  {% csrf_token %}
+
+  <fieldset>
+    <legend>Clinical Information</legend>
+    <div class="field-group">
+      {{ form.age.label_tag }} {{ form.age }}
+      {{ form.bp.label_tag }} {{ form.bp }}
+      {{ form.htn.label_tag }} {{ form.htn }}
+      {{ form.dm.label_tag }} {{ form.dm }}
+      {{ form.cad.label_tag }} {{ form.cad }}
+      {{ form.appet.label_tag }} {{ form.appet }}
+      {{ form.pe.label_tag }} {{ form.pe }}
+      {{ form.ane.label_tag }} {{ form.ane }}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Urine Test Parameters</legend>
+    <div class="field-group">
+      {{ form.sg.label_tag }} {{ form.sg }}
+      {{ form.al.label_tag }} {{ form.al }}
+      {{ form.su.label_tag }} {{ form.su }}
+      {{ form.rbc.label_tag }} {{ form.rbc }}
+      {{ form.pc.label_tag }} {{ form.pc }}
+      {{ form.pcc.label_tag }} {{ form.pcc }}
+      {{ form.ba.label_tag }} {{ form.ba }}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Blood Test Parameters</legend>
+    <div class="field-group">
+      {{ form.bgr.label_tag }} {{ form.bgr }}
+      {{ form.bu.label_tag }} {{ form.bu }}
+      {{ form.sc.label_tag }} {{ form.sc }}
+      {{ form.sod.label_tag }} {{ form.sod }}
+      {{ form.pot.label_tag }} {{ form.pot }}
+      {{ form.hemo.label_tag }} {{ form.hemo }}
+      {{ form.pcv.label_tag }} {{ form.pcv }}
+      {{ form.wc.label_tag }} {{ form.wc }}
+      {{ form.rc.label_tag }} {{ form.rc }}
+    </div>
+  </fieldset>
+
+  <button type="submit">Predict</button>
+</form>
+
+{% if prediction is not None %}
+  <h3>Prediction: {{ prediction }}</h3>
+{% endif %}
+
+</body>
+</html>
