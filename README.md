@@ -39,6 +39,8 @@ The top models were selected and combined for optimal performance:
 
 These models were trained and ensembled. The final model was exported as a `.pkl` file and integrated into the Django backend.
 
+Git Repository (Trained Models) - https://github.com/AsteroidCap4040/CKD_Models/tree/main/CKD_new
+
 ---
 
 ## 🛠️ Tech Stack
